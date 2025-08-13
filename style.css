@@ -1,0 +1,118 @@
+:root{
+  --accent-1:#ff7a59;
+  --accent-2:#2fb5b3;
+  --ink:#0f1720;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --bg-top:#0b1116;
+  --bg-bottom:#131a20;
+  --radius:14px;
+  --max:1100px;
+}
+
+/* Reset / base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:#101418;
+  background: linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
+}
+
+/* Nav */
+.navwrap{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px; position:sticky; top:0; z-index:20;
+  background:linear-gradient(180deg, rgba(10,14,18,0.88), rgba(10,14,18,0.25) 90%, transparent);
+  backdrop-filter: blur(6px);
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#eaf2f6}
+.logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent-2),var(--accent-1));color:white;font-weight:800}
+.brand-text{font-weight:800;letter-spacing:.5px}
+.nav a{color:#dfeaf0;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px}
+.nav a:hover,.nav a.active{background:rgba(255,255,255,0.08)}
+
+/* Hero */
+.hero{position:relative;min-height:86vh;display:grid;place-items:center;overflow:hidden}
+.bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;filter:saturate(1.05) contrast(1.05)}
+.glass{background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px)}
+.hero-card{
+  width:min(940px,95vw); padding:28px 22px; border-radius:20px; text-align:center; color:#ecf4f7;
+  box-shadow: 0 30px 80px rgba(0,0,0,.35);
+}
+.hero-title{
+  font-family:"Segoe UI", system-ui, Arial; font-weight:900; font-size: clamp(48px, 8vw, 96px);
+  margin:0; letter-spacing:1px; color:#ffd24d; text-shadow:0 12px 36px rgba(0,0,0,.5);
+}
+.hero-subtitle{
+  margin:6px 0 10px 0; font-size:clamp(16px,2.2vw,22px); color:#9be3de; font-weight:700;
+}
+.hero-intro{max-width:760px;margin:0 auto;color:#d9e6ea}
+.hero-actions{display:flex; gap:12px; justify-content:center; margin-top:14px}
+
+.btn{
+  background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:white; font-weight:800;
+  text-decoration:none; padding:10px 16px; border-radius:12px; border:none; cursor:pointer;
+  box-shadow:0 10px 30px rgba(47,181,179,0.15);
+}
+.btn.ghost{
+  background:transparent; color:#ffd24d; border:1px solid rgba(255,210,77,.4)
+}
+
+/* Cards / layout */
+.container{max-width:var(--max); margin:28px auto; padding:0 18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:rgba(255,255,255,.96); border-radius:var(--radius); padding:16px;
+  box-shadow:0 18px 50px rgba(0,0,0,.08)}
+.section-title{color:#eaf2f6; font-weight:900; letter-spacing:.3px; margin-bottom:12px}
+
+/* Mix & Match */
+.page-head{color:#eaf2f6}
+.page-title{margin:8px 0 2px 0}
+.muted{color:#b6c5cc}
+
+.mix-wrap{display:flex; gap:22px; align-items:flex-start; flex-wrap:wrap}
+.shirt-frame{
+  width:380px; height:480px; position:relative; border-radius:18px; overflow:hidden;
+  background:linear-gradient(180deg,#fdfefe,#edf6f7);
+}
+.shirt-layer{position:absolute; inset:0}
+.pattern-layer{object-fit:cover; width:100%; height:100%; filter:contrast(1.05) saturate(1.02)}
+.color-overlay{background: rgba(255,122,89,.25); mix-blend-mode:multiply; pointer-events:none}
+.shirt-outline{position:absolute; inset:0; border:2px solid rgba(0,0,0,.04); border-radius:18px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06)}
+
+.controls{flex:1; min-width:280px}
+.control-block{margin-bottom:14px}
+.designs{display:flex; gap:10px; flex-wrap:wrap}
+.thumb{padding:0; border:2px solid transparent; background:white; border-radius:12px; overflow:hidden; cursor:pointer}
+.thumb:hover{border-color:var(--accent-2)}
+.thumb img{display:block; width:88px; height:88px; object-fit:cover}
+.ctl{display:flex; align-items:center; justify-content:space-between; gap:10px; background:white; padding:10px 12px; border-radius:12px; margin-top:8px}
+.control-actions{display:flex; gap:10px; margin-top:8px}
+
+/* Steps (How to Use) */
+.step{position:relative}
+.step-num{
+  position:absolute; top:-12px; right:-12px; background:linear-gradient(135deg,var(--accent-2),var(--accent-1));
+  width:36px; height:36px; border-radius:50%; color:white; display:grid; place-items:center; font-weight:900;
+}
+
+/* Footer */
+.site-footer{
+  margin-top:30px; padding:18px; text-align:center; color:#a9b6bd; border-top:1px solid rgba(255,255,255,.08)
+}
+
+/* Animations */
+.page.fade-in{animation:fadeIn .6s ease both}
+.card-pop{animation:pop .8s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0; transform:translateY(12px) scale(.98)} to{opacity:1; transform:translateY(0) scale(1)}}
+
+/* Responsive */
+@media (max-width:960px){
+  .grid-3{grid-template-columns:1fr}
+  .mix-wrap{flex-direction:column; align-items:center}
+}

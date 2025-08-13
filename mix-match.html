@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Estèlo — Mix & Match</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="page fade-in">
+
+  <header class="navwrap">
+    <a class="brand" href="index.html"><span class="logo">E</span><span class="brand-text">Estèlo</span></a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="how-to-use.html">How to Use</a>
+      <a href="mix-match.html" class="active">Mix & Match</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1 class="page-title">Mix & Match</h1>
+      <p class="muted">Choose a design (d1–d5), then tint it with a color overlay and adjust the intensity.</p>
+    </section>
+
+    <section class="mix-wrap">
+      <!-- Preview -->
+      <div class="shirt-frame card card-pop">
+        <!-- Pattern layer (design image) -->
+        <img id="patternLayer" src="d1.jpeg" alt="Pattern preview" class="shirt-layer pattern-layer"/>
+        <!-- Color overlay -->
+        <div id="colorOverlay" class="shirt-layer color-overlay"></div>
+        <!-- Optional subtle outline (pure CSS outline look) -->
+        <div class="shirt-outline"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls card">
+        <div class="control-block">
+          <h3>Design</h3>
+          <div class="designs">
+            <button class="thumb" data-src="d1.jpeg"><img src="d1.jpeg" alt="d1"/></button>
+            <button class="thumb" data-src="d2.jpeg"><img src="d2.jpeg" alt="d2"/></button>
+            <button class="thumb" data-src="d3.jpeg"><img src="d3.jpeg" alt="d3"/></button>
+            <button class="thumb" data-src="d4.jpeg"><img src="d4.jpeg" alt="d4"/></button>
+            <button class="thumb" data-src="d5.jpeg"><img src="d5.jpeg" alt="d5"/></button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <h3>Color Overlay</h3>
+          <label class="ctl">
+            <span>Color</span>
+            <input id="overlayColor" type="color" value="#ff7a59"/>
+          </label>
+          <label class="ctl">
+            <span>Intensity</span>
+            <input id="overlayAlpha" type="range" min="0" max="1" step="0.05" value="0.25"/>
+          </label>
+        </div>
+
+        <div class="control-actions">
+          <button id="resetBtn" class="btn">Reset</button>
+          <button id="downloadBtn" class="btn ghost">Download Preview</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© <span id="year"></span> Estèlo. All rights reserved.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
